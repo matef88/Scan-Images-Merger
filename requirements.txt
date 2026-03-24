@@ -1,0 +1,21 @@
+# Scan Image Merger - Dependencies
+# =================================
+
+# Core image processing
+Pillow>=10.0.0
+
+# Modern GUI framework
+customtkinter>=5.2.0
+
+# Packaging utilities
+packaging>=23.0
+
+# Drag and drop support (optional but recommended)
+tkinterdnd2>=0.3.0
+
+# Optional: Performance optimization for texture generation
+# Uncomment if you want faster texture processing
+# numpy>=1.24.0
+
+# Build tools (for creating standalone executables)
+pyinstaller>=6.0.0

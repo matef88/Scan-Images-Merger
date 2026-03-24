@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scan-merger"
+version = "1.0.0"
+description = "A modern GUI application for merging scanned front/back images"
+readme = "README.md"
+license = {text = "Proprietary"}
+requires-python = ">=3.8"
+authors = [
+    {name = "matef88"}
+]
+keywords = [
+    "image-processing",
+    "scanner",
+    "merge",
+    "gui",
+    "postcards",
+    "stamps",
+    "archiving"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: Editors",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+    "customtkinter>=5.2.0",
+    "packaging>=23.0",
+    "tkinterdnd2>=0.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+build = [
+    "pyinstaller>=6.0.0",
+]
+performance = [
+    "numpy>=1.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/matef88/Scan-Images-Merger"
+Documentation = "https://github.com/matef88/Scan-Images-Merger#readme"
+Repository = "https://github.com/matef88/Scan-Images-Merger.git"
+Issues = "https://github.com/matef88/Scan-Images-Merger/issues"
+
+[project.scripts]
+scan-merger = "scan_merger.gui:main"
+
+[project.gui-scripts]
+scan-merger-gui = "scan_merger.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scan_merger*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py38", "py39", "py310", "py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
